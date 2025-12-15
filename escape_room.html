@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room - Code eingeben</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            text-align: center;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .feedback {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: none;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .error-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .hint {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        input[type="text"]::placeholder {
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔓 Escape Room</h1>
+        <p class="subtitle">Gib den Code ein, um den Raum zu verlassen</p>
+
+        <div class="input-group">
+            <label for="codeInput">Code eingeben:</label>
+            <input 
+                type="text" 
+                id="codeInput" 
+                placeholder="Dein Code hier..."
+                autocomplete="off"
+            >
+            <p class="hint">Schaue dich um und finde den richtigen Code!</p>
+        </div>
+
+        <button onclick="checkCode()">Code überprüfen</button>
+
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <script>
+        const CORRECT_CODE = "4216";
+
+        // Enter-Taste zum Absenden ermöglichen
+        document.getElementById('codeInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkCode();
+            }
+        });
+
+        function checkCode() {
+            const input = document.getElementById('codeInput');
+            const userCode = input.value.trim();
+            const feedback = document.getElementById('feedback');
+
+            if (userCode === '') {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = '<div class="error-icon">⚠️</div>Bitte gib einen Code ein!';
+                return;
+            }
+
+            if (userCode === CORRECT_CODE) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = `
+                    <div>Code korrekt!</div>
+                `;
+                input.style.borderColor = '#28a745';
+                input.disabled = true;
+            } else {
+                feedback.className = 'feedback error';
+                feedback.innerHTML = `
+                    <div class="error-icon">❌</div>
+                    <div>Das ist nicht der richtige Code!</div>
+                    <div style="margin-top: 10px; font-size: 0.9em;">Versuch es nochmal...</div>
+                `;
+                input.style.borderColor = '#f5c6cb';
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
